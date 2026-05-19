@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Champions League API</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: white;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #00bfff;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card {
+      background: #161d35;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    button {
+      background: #00bfff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #009acd;
+    }
+
+    .team {
+      background: #222b45;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .team h3 {
+      margin: 0;
+      color: #00d4ff;
+    }
+
+    .team p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>⚽ Champions League API</h1>
+
+    <div class="card">
+      <button onclick="loadTeams()">Carregar Times</button>
+
+      <div id="teams"></div>
+    </div>
+
+  </div>
+
+  <script>
+
+    // Simulação da API
+    const teams = [
+      {
+        id: 1,
+        name: "Real Madrid",
+        country: "Espanha",
+        titles: 15
+      },
+      {
+        id: 2,
+        name: "Manchester City",
+        country: "Inglaterra",
+        titles: 1
+      },
+      {
+        id: 3,
+        name: "Bayern Munich",
+        country: "Alemanha",
+        titles: 6
+      },
+      {
+        id: 4,
+        name: "Barcelona",
+        country: "Espanha",
+        titles: 5
+      }
+    ];
+
+    function loadTeams() {
+
+      const teamsDiv = document.getElementById("teams");
+
+      teamsDiv.innerHTML = "";
+
+      teams.forEach(team => {
+
+        teamsDiv.innerHTML += `
+          <div class="team">
+            <h3>${team.name}</h3>
+            <p><strong>País:</strong> ${team.country}</p>
+            <p><strong>Títulos:</strong> ${team.titles}</p>
+          </div>
+        `;
+      });
+    }
+
+  </script>
+
+</body>
+</html>
